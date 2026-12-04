@@ -35,26 +35,11 @@
 
         /* Шапка */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             margin-bottom: 48px;
         }
         .brand { display: flex; flex-direction: column; gap: 4px; }
         .brand h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
         .brand span { font-size: 0.9rem; color: var(--muted); }
-        .admin-link {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 8px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            transition: all 0.15s ease;
-        }
-        .admin-link:hover { color: var(--text); border-color: #cbd5e1; }
 
         /* Форма создания */
         .creator-card {
@@ -186,7 +171,6 @@
             <h1>Chrono Vault</h1>
             <span>Архив личных посланий в будущее</span>
         </div>
-        <a href="/admin" class="admin-link">Управление</a>
     </header>
 
     <div class="creator-card">
