@@ -3,149 +3,228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHRONO // VAULT — Капсула Времени</title>
+    <title>Chrono Vault — Капсула времени</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0c;
-            --card: #121216;
-            --border: #27272f;
-            --accent: #00f0ff;
-            --locked: #ff2a6d;
-            --open: #05ffa1;
-            --text: #e4e4e7;
-            --muted: #71717a;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #0f172a;
+            --primary-hover: #334155;
+            --open-bg: #ecfdf5;
+            --open-text: #059669;
+            --locked-bg: #f1f5f9;
+            --locked-text: #475569;
+            --radius: 14px;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.04);
         }
-        * { box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         body {
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 20px;
-            background-image: radial-gradient(#1f1f26 1px, transparent 1px);
-            background-size: 24px 24px;
+            padding: 40px 20px 80px;
+            -webkit-font-smoothing: antialiased;
         }
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 920px; margin: 0 auto; }
+
+        /* Шапка */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 48px;
         }
-        h1 { margin: 0; color: var(--accent); letter-spacing: 2px; font-size: 1.6rem; }
+        .brand { display: flex; flex-direction: column; gap: 4px; }
+        .brand h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
+        .brand span { font-size: 0.9rem; color: var(--muted); }
         .admin-link {
             color: var(--muted);
             text-decoration: none;
-            border: 1px solid var(--border);
-            padding: 6px 12px;
             font-size: 0.85rem;
-            transition: 0.2s;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: all 0.15s ease;
         }
-        .admin-link:hover { color: var(--accent); border-color: var(--accent); }
-        .creator-box {
-            background: var(--card);
-            border: 1px solid var(--accent);
-            padding: 20px;
-            margin-bottom: 40px;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.08);
+        .admin-link:hover { color: var(--text); border-color: #cbd5e1; }
+
+        /* Форма создания */
+        .creator-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 48px;
+            box-shadow: var(--shadow);
         }
-        .creator-box h2 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
-        .row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+        .creator-card h2 {
+            margin: 0 0 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+        @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+
         input, textarea {
-            background: #09090b;
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 10px;
             width: 100%;
-            font-size: 0.95rem;
-        }
-        input:focus, textarea:focus { outline: none; border-color: var(--accent); }
-        .col { flex: 1; min-width: 200px; }
-        button {
-            background: var(--accent);
-            color: #000;
-            border: none;
-            padding: 12px 24px;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        button:hover { opacity: 0.85; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
-        .capsule {
-            background: var(--card);
+            padding: 11px 14px;
             border: 1px solid var(--border);
-            padding: 18px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text);
+            font-size: 0.92rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input::placeholder, textarea::placeholder { color: #94a3b8; }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+        }
+        textarea { resize: vertical; min-height: 92px; margin-bottom: 16px; line-height: 1.5; }
+        .form-footer { display: flex; justify-content: flex-end; }
+        button {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        button:hover { background: var(--primary-hover); }
+
+        /* Заголовок архива */
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        /* Сетка карточек */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .capsule {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow: var(--shadow);
+            transition: transform 0.15s ease;
         }
-        .capsule.locked { border-left: 4px solid var(--locked); }
-        .capsule.open { border-left: 4px solid var(--open); }
+        .capsule:hover { transform: translateY(-2px); }
         .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 0.75rem;
-            padding: 3px 8px;
-            display: inline-block;
-            margin-bottom: 10px;
-            font-weight: bold;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            width: fit-content;
         }
-        .locked .badge { background: rgba(255, 42, 109, 0.15); color: var(--locked); }
-        .open .badge { background: rgba(5, 255, 161, 0.15); color: var(--open); }
-        .title { font-size: 1.1rem; font-weight: bold; margin: 5px 0 10px; }
+        .open .badge { background: var(--open-bg); color: var(--open-text); }
+        .locked .badge { background: var(--locked-bg); color: var(--locked-text); }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        .title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 0 0 10px;
+        }
         .msg {
-            font-size: 0.9rem;
-            line-height: 1.4;
-            color: #a1a1aa;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #334155;
+            margin-bottom: 20px;
             word-break: break-word;
-            margin-bottom: 15px;
         }
-        .locked .msg { color: var(--locked); opacity: 0.75; user-select: none; }
-        .meta { font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+        .locked .msg {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.83rem;
+            color: var(--muted);
+            text-align: center;
+            user-select: none;
+        }
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            border-top: 1px solid #f1f5f9;
+            padding-top: 12px;
+        }
+        .meta strong { color: var(--text); font-weight: 500; }
     </style>
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>CHRONO // VAULT</h1>
-        <a href="/admin" class="admin-link">[ ТЕРМИНАЛ АДМИНА ]</a>
+        <div class="brand">
+            <h1>Chrono Vault</h1>
+            <span>Архив личных посланий в будущее</span>
+        </div>
+        <a href="/admin" class="admin-link">Управление</a>
     </header>
 
-    <div class="creator-box">
-        <h2>+ ЗАПЕЧАТАТЬ НОВОЕ ПОСЛАНИЕ В БУДУЩЕЕ</h2>
+    <div class="creator-card">
+        <h2>Новое послание</h2>
         <form method="POST">
             <div class="row">
-                <div class="col">
-                    <input type="text" name="author" placeholder="Ваш позывной (по умолч. Аноним)">
-                </div>
-                <div class="col">
-                    <input type="text" name="title" placeholder="Тема капсулы *" required>
-                </div>
-                <div class="col">
-                    <input type="date" name="unlock_date" min="{{ today }}" required title="Дата открытия">
-                </div>
+                <input type="text" name="author" placeholder="Ваше имя (необязательно)">
+                <input type="text" name="title" placeholder="Заголовок капсулы" required>
+                <input type="date" name="unlock_date" min="{{ today }}" required title="Дата открытия">
             </div>
-            <div style="margin-bottom: 15px;">
-                <textarea name="message" rows="3" placeholder="Текст послания, который будет скрыт до наступления выбранной даты... *" required></textarea>
+            <textarea name="message" placeholder="Напишите текст, который станет доступен только в выбранный день..." required></textarea>
+            <div class="form-footer">
+                <button type="submit">Запечатать капсулу</button>
             </div>
-            <button type="submit">Зашифровать и отправить в архив</button>
         </form>
     </div>
 
+    <div class="section-title">Архив капсул</div>
     <div class="grid">
         {% for c in capsules %}
         <div class="capsule {{ 'open' if c.is_open else 'locked' }}">
             <div>
-                <span class="badge">
-                    {{ 'ОТКРЫТО' if c.is_open else 'ЗАПЕЧАТАНО ДО ' + c.unlock_date }}
-                </span>
+                <div class="badge">
+                    <span class="dot"></span>
+                    {{ 'Открыто' if c.is_open else 'До ' + c.unlock_date }}
+                </div>
                 <div class="title">{{ c.title }}</div>
-                <div class="msg">{{ c.message }}</div>
+                <div class="msg">
+                    {% if c.is_open %}
+                        {{ c.message }}
+                    {% else %}
+                        Содержимое скрыто до наступления даты открытия
+                    {% endif %}
+                </div>
             </div>
             <div class="meta">
-                Автор: <strong>{{ c.author }}</strong><br>
-                Создано: {{ c.created_at }}
+                <span><strong>{{ c.author }}</strong></span>
+                <span>{{ c.created_at }}</span>
             </div>
         </div>
         {% endfor %}
