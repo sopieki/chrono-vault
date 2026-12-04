@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN // CHRONO VAULT</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        body { background: #09090b; color: #e4e4e7; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .login-box {
+            max-width: 380px; margin: 100px auto; padding: 30px;
+            background: #121216; border: 1px solid #ff2a6d; text-align: center;
+        }
+        input {
+            width: 100%; padding: 10px; margin: 15px 0;
+            background: #000; border: 1px solid #333; color: #fff;
+        }
+        button {
+            width: 100%; padding: 10px; background: #ff2a6d; color: #fff;
+            border: none; font-weight: bold; cursor: pointer;
+        }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #27272f; padding-bottom: 15px; margin-bottom: 20px;
+        }
+        .stats { display: flex; gap: 20px; margin-bottom: 20px; }
+        .stat-card { background: #121216; border: 1px solid #27272f; padding: 15px 25px; }
+        table { width: 100%; border-collapse: collapse; background: #121216; font-size: 0.88rem; }
+        th, td { border: 1px solid #27272f; padding: 10px; text-align: left; }
+        th { background: #18181f; color: #00f0ff; }
+        .btn-action {
+            display: inline-block; padding: 4px 8px; text-decoration: none;
+            font-size: 0.8rem; margin-right: 5px; border: 1px solid;
+        }
+        .btn-unlock { color: #05ffa1; border-color: #05ffa1; }
+        .btn-del { color: #ff2a6d; border-color: #ff2a6d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    {% if not logged_in %}
+    <div class="login-box">
+        <h2 style="color: #ff2a6d;">ДОСТУП ОГРАНИЧЕН</h2>
+        <p style="font-size: 0.85rem; color: #888;">Введите ключ администратора (пароль: admin123)</p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<p style="color: #ff2a6d;">{{ messages[0] }}</p>{% endif %}
+        {% endwith %}
+        <form method="POST">
+            <input type="password" name="password" placeholder="Пароль..." required>
+            <button type="submit">АВТОРИЗАЦИЯ</button>
+        </form>
+        <p><a href="/" style="color: #71717a; font-size: 0.8rem;">← Вернуться на сайт</a></p>
+    </div>
+    {% else %}
+    <header>
+        <h1 style="color: #ff2a6d; margin: 0; font-size: 1.4rem;">ROOT // УПРАВЛЕНИЕ БАЗОЙ</h1>
+        <div>
+            <a href="/" style="color: #00f0ff; margin-right: 15px;">На сайт</a>
+            <a href="/admin/logout" style="color: #71717a;">Выйти</a>
+        </div>
+    </header>
+
+    <div class="stats">
+        <div class="stat-card">Всего капсул в БД: <strong>{{ stats.total }}</strong></div>
+        <div class="stat-card">Запечатано по таймеру: <strong>{{ stats.locked }}</strong></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Автор</th>
+                <th>Тема</th>
+                <th>Скрытый текст (виден админу)</th>
+                <th>Дата открытия</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in capsules %}
+            <tr>
+                <td>#{{ c.id }}</td>
+                <td>{{ c.author }}</td>
+                <td>{{ c.title }}</td>
+                <td>{{ c.message }}</td>
+                <td>
+                    {{ c.unlock_date }}
+                    {% if c.force_unlocked %}<br><span style="color:#05ffa1; font-size:0.75rem;">[Взломано админом]</span>{% endif %}
+                </td>
+                <td>
+                    <a href="/admin/toggle/{{ c.id }}" class="btn-action btn-unlock">
+                        {{ 'Запечатать' if c.force_unlocked else 'Открыть досрочно' }}
+                    </a>
+                    <a href="/admin/delete/{{ c.id }}" class="btn-action btn-del" onclick="return confirm('Удалить запись из БД?')">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+</body>
+</html>
